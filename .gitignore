@@ -1,0 +1,22 @@
+# Rust
+/target
+Cargo.lock
+
+# Vosk model & SDK (trop volumineux pour Git)
+/model
+/vosk-win64-*/
+*.zip
+
+# DLLs & binaires
+*.dll
+*.exe
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+.claude

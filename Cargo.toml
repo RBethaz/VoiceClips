@@ -1,0 +1,11 @@
+[package]
+name = "voice_clips"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cpal = "0.15"
+vosk = "0.2"
+vosk-sys = "0.1"
+enigo = "0.2"
+hound = "3.5"
