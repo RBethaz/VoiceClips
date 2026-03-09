@@ -1,25 +1,31 @@
 # VoiceClips
 
-Outil Windows qui écoute votre micro en continu et déclenche automatiquement le **replay instantané** lorsque vous dites **"Claude enregistre"**.
+Outil Windows qui écoute votre micro en continu et déclenche automatiquement un **raccourci clavier** lorsque vous prononcez une **phrase personnalisée**.
 
-Compatible **AMD Adrenaline** (Ctrl+Shift+S) et **NVIDIA ShadowPlay** (Alt+F10).
-
-Idéal pour sauvegarder un moment de gameplay sans toucher au clavier.
+Idéal pour sauvegarder un moment de gameplay (instant replay) sans toucher au clavier.
 
 ## Fonctionnement
 
 1. Capture audio en temps réel via le micro par défaut
 2. Reconnaissance vocale offline avec [Vosk](https://alphacephei.com/vosk/)
 3. Détection de la phrase déclencheuse dans le flux audio
-4. Simulation du raccourci clavier correspondant (AMD ou NVIDIA)
+4. Simulation du raccourci clavier configuré
+
+## Fonctionnalités
+
+- **Phrase personnalisée** — choisissez la phrase qui déclenche le raccourci
+- **Raccourci clavier libre** — configurez n'importe quelle combinaison de touches (Ctrl+Shift+S, Alt+F10, etc.)
+- **Multi-langue** — Français et Anglais, avec téléchargement automatique du modèle vocal
+- **Démarrage automatique** — option pour lancer VoiceClips au démarrage de Windows
+- **Configuration persistante** — tout est sauvegardé dans `config.json`
 
 ## Prérequis
 
 - Windows 10/11
 - [Rust](https://rustup.rs/) (édition 2021+)
-- **AMD** : AMD Software Adrenaline avec l'instant replay activé, ou
-- **NVIDIA** : GeForce Experience / NVIDIA App avec ShadowPlay activé
 - Un microphone
+- Un logiciel d'instant replay (AMD Adrenaline, NVIDIA ShadowPlay, OBS, etc.)
+- Connexion internet (uniquement au premier lancement, pour télécharger le modèle vocal)
 
 ## Installation
 
@@ -40,20 +46,7 @@ VoiceClips/
 │   └── libvosk.dll, vosk.lib, ...
 ```
 
-### 3. Télécharger un modèle français
-
-Téléchargez un modèle depuis [alphacephei.com/vosk/models](https://alphacephei.com/vosk/models) (ex: `vosk-model-small-fr-0.22`) et placez-le dans un dossier `model/` :
-
-```
-VoiceClips/
-├── model/
-│   ├── am/
-│   ├── conf/
-│   ├── graph/
-│   └── ...
-```
-
-### 4. Compiler et lancer
+### 3. Compiler et lancer
 
 ```bash
 cargo build --release
@@ -65,19 +58,36 @@ Copiez les DLLs nécessaires à côté de l'exécutable (`libvosk.dll`, `libgcc_
 ./target/release/voice_clips.exe
 ```
 
-## Utilisation
+Au premier lancement, VoiceClips vous guide pour configurer :
+1. La **langue** (Français / English)
+2. La **phrase de déclenchement** (ex: "clip ça", "save that")
+3. Le **raccourci clavier** (ex: `ctrl+shift+s`, `alt+f10`)
 
-Par défaut, VoiceClips utilise le mode AMD. Passez `nvidia` en argument pour NVIDIA :
+Le modèle vocal (~40 Mo) est téléchargé automatiquement.
 
-```bash
-# AMD (défaut)
-voice_clips.exe
+## Commandes
 
-# NVIDIA ShadowPlay
-voice_clips.exe nvidia
+Une fois lancé, tapez ces commandes dans la console :
+
+| Commande    | Description                                      |
+|-------------|--------------------------------------------------|
+| `/setup`    | Changer la phrase de déclenchement                |
+| `/shortcut` | Changer le raccourci clavier                      |
+| `/language` | Changer la langue (FR/EN), re-télécharge le modèle si nécessaire |
+| `/startup`  | Activer/désactiver le lancement au démarrage de Windows |
+| `/quit`     | Quitter VoiceClips                                |
+
+## Structure du projet
+
 ```
-
-Dites **"Claude enregistre"** dans votre micro et le replay sera déclenché automatiquement.
+src/
+├── main.rs      — point d'entrée, boucle de commandes
+├── config.rs    — configuration, langue, prompts utilisateur
+├── audio.rs     — capture micro, reconnaissance vocale Vosk
+├── hotkey.rs    — parsing et simulation des raccourcis clavier
+├── model.rs     — téléchargement et extraction des modèles Vosk
+└── startup.rs   — registre Windows pour le démarrage automatique
+```
 
 ## Stack technique
 
@@ -85,6 +95,8 @@ Dites **"Claude enregistre"** dans votre micro et le replay sera déclenché aut
 - **[cpal](https://crates.io/crates/cpal)** — capture audio cross-platform
 - **[vosk](https://crates.io/crates/vosk)** — reconnaissance vocale offline
 - **[enigo](https://crates.io/crates/enigo)** — simulation de raccourcis clavier
+- **[reqwest](https://crates.io/crates/reqwest)** — téléchargement HTTP des modèles
+- **[serde](https://crates.io/crates/serde)** / **[serde_json](https://crates.io/crates/serde_json)** — sérialisation de la configuration
 
 ## Licence
 

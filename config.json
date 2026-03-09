@@ -1,0 +1,6 @@
+{
+  "trigger_phrase": "claude enregistre",
+  "language": "fr",
+  "shortcut": "ctrl+shift+s",
+  "startup": false
+}
