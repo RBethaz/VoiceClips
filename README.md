@@ -19,51 +19,62 @@ Idéal pour sauvegarder un moment de gameplay (instant replay) sans toucher au c
 - **Démarrage automatique** — option pour lancer VoiceClips au démarrage de Windows
 - **Configuration persistante** — tout est sauvegardé dans `config.json`
 
-## Prérequis
-
-- Windows 10/11
-- [Rust](https://rustup.rs/) (édition 2021+)
-- Un microphone
-- Un logiciel d'instant replay (AMD Adrenaline, NVIDIA ShadowPlay, OBS, etc.)
-- Connexion internet (uniquement au premier lancement, pour télécharger le modèle vocal)
-
 ## Installation
 
-### 1. Cloner le repo
+### Option 1 : Télécharger la release (recommandé)
 
-```bash
-git clone https://github.com/<ton-user>/VoiceClips.git
-cd VoiceClips
-```
+1. Rendez-vous sur la page [Releases](https://github.com/RBethaz/VoiceClips/releases)
+2. Téléchargez `VoiceClips-v1.0.0-windows-x64.zip`
+3. Extrayez le ZIP dans un dossier de votre choix
+4. Lancez `voice_clips.exe`
 
-### 2. Télécharger le SDK Vosk
-
-Téléchargez [vosk-win64-0.3.45](https://github.com/alphacep/vosk-api/releases) et extrayez le contenu à la racine du projet :
-
-```
-VoiceClips/
-├── vosk-win64-0.3.45/
-│   └── libvosk.dll, vosk.lib, ...
-```
-
-### 3. Compiler et lancer
-
-```bash
-cargo build --release
-```
-
-Copiez les DLLs nécessaires à côté de l'exécutable (`libvosk.dll`, `libgcc_s_seh-1.dll`, `libstdc++-6.dll`, `libwinpthread-1.dll`), puis :
-
-```bash
-./target/release/voice_clips.exe
-```
+C'est tout ! Pas besoin d'installer Rust ni de compiler quoi que ce soit.
 
 Au premier lancement, VoiceClips vous guide pour configurer :
 1. La **langue** (Français / English)
 2. La **phrase de déclenchement** (ex: "clip ça", "save that")
 3. Le **raccourci clavier** (ex: `ctrl+shift+s`, `alt+f10`)
 
-Le modèle vocal (~40 Mo) est téléchargé automatiquement.
+Le modèle de reconnaissance vocale (~40 Mo) est téléchargé automatiquement.
+
+### Option 2 : Compiler depuis les sources
+
+<details>
+<summary>Pour les développeurs</summary>
+
+#### Prérequis
+
+- [Rust](https://rustup.rs/) (édition 2021+)
+- Un microphone
+
+#### Étapes
+
+1. Cloner le repo :
+```bash
+git clone https://github.com/RBethaz/VoiceClips.git
+cd VoiceClips
+```
+
+2. Télécharger le [SDK Vosk (vosk-win64-0.3.45)](https://github.com/alphacep/vosk-api/releases) et l'extraire à la racine du projet.
+
+3. Compiler et lancer :
+```bash
+cargo build --release
+```
+
+4. Copier les DLLs (`libvosk.dll`, `libgcc_s_seh-1.dll`, `libstdc++-6.dll`, `libwinpthread-1.dll`) à côté de l'exécutable, puis :
+```bash
+./target/release/voice_clips.exe
+```
+
+</details>
+
+## Prérequis
+
+- Windows 10/11
+- Un microphone
+- Un logiciel d'instant replay (AMD Adrenaline, NVIDIA ShadowPlay, OBS, etc.)
+- Connexion internet (uniquement au premier lancement, pour télécharger le modèle vocal)
 
 ## Commandes
 
